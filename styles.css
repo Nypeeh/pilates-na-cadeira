@@ -96,3 +96,4 @@ label:not(.busca){display:block;font-weight:700;margin-top:14px}label:not(.busca
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.anda .mov,#frase{animation:none!important}}
 .nq{white-space:nowrap}.modulo img[src*="capa-"],.capa img[src*="capa-"],.ini figure img[src*="capa-"]{object-position:50% 96%}
 .modulo .selo{position:static;width:fit-content;padding:6px 14px;margin-bottom:12px}
+.trancada .selo{right:auto;left:14px}
