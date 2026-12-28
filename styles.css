@@ -16,7 +16,7 @@ img{display:block;width:100%;background:var(--areia)}ol,ul{padding:0;list-style:
 .ic{width:1.4em;height:1.4em;flex:none}
 .corpo{padding:8px 20px 28px}.lead{color:var(--suave);margin:8px 0 18px;font-size:1.05rem}
 .topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px 20px;background:var(--papel)}
-.topo strong{flex:1;font-weight:700}.marca svg{width:36px;height:36px;display:block}
+.topo strong{flex:1;font-weight:700}.marca{width:40px;height:40px;overflow:hidden;flex:none}.marca img{width:104px;height:104px;margin:-32px;background:none}.logo{background:none;height:auto;aspect-ratio:1054/212}.topo .logo{flex:0 1 240px;width:0;min-width:0;margin:0 auto 0 -4px}.h1logo .logo{width:calc(100% + 8px);max-width:330px;margin-left:-5px}
 .volta{width:48px;height:48px;margin-left:-8px;border-radius:50%;display:grid;place-items:center;background:var(--areia)}
 .ajuda{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:24px;color:var(--salvia);font-weight:700;background:var(--salvia-c)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:12px 26px;border-radius:30px;background:var(--salvia);color:#fff;font-weight:700;font-size:1.08rem;text-align:center}

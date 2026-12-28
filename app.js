@@ -71,8 +71,9 @@ const img = (n, alt, c) => `<img src="img/${n}.webp" alt="${esc(alt || '')}" cla
 const tit = t => esc(t).replace(/Anti-(Inchaço|Cortisol)/g, '<span class="nq">$&</span>');
 const quadro = (a, alt, c) => `<span class="quadro ${c || ''}" role="img" aria-label="${esc(alt)}" style="background-image:url(img/${a[0]}.webp);background-position:${a[1] % 2 ? 100 : 0}% ${a[1] > 1 ? 100 : 0}%"></span>`;
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
-const topo = (titulo, volta) => `<header class="topo">${volta ? `<a class="volta" href="${volta}" aria-label="Voltar">${ic('volta')}</a>` : `<span class="marca">${ICONE}</span>`}<strong>${titulo}</strong><button class="ajuda" data-a="suporte">${ic('ajuda')}Ajuda</button></header>`;
-const ICONE = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#2F5D50"/><path d="M17 11v15h14M17 26v11M31 26v11M17 17.500h0" stroke="#FAF7F4" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="29" cy="15.500" r="4" fill="#D96B52"/></svg>';
+const topo = (titulo, volta) => `<header class="topo">${volta ? `<a class="volta" href="${volta}" aria-label="Voltar">${ic('volta')}</a>` : titulo === LOGO ? '' : `<span class="marca">${ICONE}</span>`}${titulo === LOGO ? LOGO : `<strong>${titulo}</strong>`}<button class="ajuda" data-a="suporte">${ic('ajuda')}Ajuda</button></header>`;
+const ICONE = '<img src="logo-icone.webp" alt="" width="512" height="512">';
+const LOGO = '<img class="logo" src="logo-horizontal.webp" alt="Pilates na Cadeira 21D" width="1054" height="212">';
 const barra = (v, t) => `<div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${t}" aria-valuenow="${v}"><i style="width:${v / t * 100}%"></i></div>`;
 const marca = (lista, id, tit, sub, on) => `<button class="item ${on ? 'on' : ''}" data-a="marcar" data-l="${lista}" data-i="${id}" aria-pressed="${!!on}"><span class="caixa">${ic('certo')}</span><span><b>${tit}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
 const alertaDor = m => E.dores.filter(d => m[d]).map(d => `<div class="alerta">${ic('alerta')}<p><b>${DORES[d][0]}:</b> ${m[d]}</p></div>`).join('');
@@ -83,7 +84,7 @@ T.home = () => {
   const n = proximo(), d = D[n - 1], f = feitos(), fim = f >= 30;
   const h = new Date().getHours(), oi = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
   const feitoHoje = Object.values(E.feitos).some(x => x.d === dia());
-  return topo('Pilates na Cadeira') + `<div class="corpo">
+  return topo(LOGO) + `<div class="corpo">
   <h1>${oi}${E.nome ? ', ' + esc(E.nome) : ''}</h1>
   <p class="lead">${fim ? 'Você completou os 30 dias. Repita o que quiser.' : feitoHoje ? 'Treino de hoje feito. Quer adiantar o próximo?' : f ? 'Sua cadeira está esperando. São 7 minutos.' : 'Seu primeiro treino leva 7 minutos. Só precisa da cadeira.'}</p>
   <a class="hoje" href="#/dia/${n}">${img(d.arte, M[d.arte].nome)}<div><span class="dn">Dia ${n}</span><h2>${d.t}</h2><p>${d.foco}, 7 minutos</p><span class="btn">${ic('play')}Começar</span></div></a>
@@ -183,7 +184,7 @@ const dores = () => `<div class="dores">${Object.keys(DORES).map(k => `<button d
 /* ---------- primeira vez ---------- */
 let passo = 1;
 T.inicio = () => { const pts = `<p class="pts" aria-label="Passo ${passo} de 3">${[1, 2, 3].map(i => `<i class="${i <= passo ? 'on' : ''}"></i>`).join('')}</p>`;
-  if (passo === 1) return `<div class="ini"><figure>${img('capa-app', 'Mulher sorrindo fazendo Pilates em uma cadeira')}</figure><form class="corpo" data-f="entrar">${pts}<h1>Pilates na Cadeira</h1><p class="lead">7 minutos por dia, em casa, com a sua cadeira.</p><label>Seu e-mail da compra<input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="nome@email.com" value="${esc(E.email)}"></label><label>Como quer ser chamada?<input name="nome" autocomplete="given-name" maxlength="24" placeholder="Seu primeiro nome" value="${esc(E.nome)}"></label><button class="btn cheio">Entrar</button></form></div>`;
+  if (passo === 1) return `<div class="ini"><figure>${img('capa-app', 'Mulher sorrindo fazendo Pilates em uma cadeira')}</figure><form class="corpo" data-f="entrar">${pts}<h1 class="h1logo">${LOGO}</h1><p class="lead">7 minutos por dia, em casa, com a sua cadeira.</p><label>Seu e-mail da compra<input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="nome@email.com" value="${esc(E.email)}"></label><label>Como quer ser chamada?<input name="nome" autocomplete="given-name" maxlength="24" placeholder="Seu primeiro nome" value="${esc(E.nome)}"></label><button class="btn cheio">Entrar</button></form></div>`;
   if (passo === 2) return `<div class="ini"><div class="corpo">${pts}<h1>Algum lugar dói?</h1><p class="lead">Pode marcar mais de um. As aulas vão avisar como adaptar.</p>${dores()}<button class="btn cheio" data-a="passo3">Continuar</button></div></div>`;
   return `<div class="ini"><div class="corpo">${pts}<h1>Pegue sua cadeira</h1><p class="lead">Firme, sem rodinhas e encostada na parede. Agora sente e respire com a bola por 30 segundos.</p>${respirador([0.5])}<p class="nota">Pare se sentir dor forte ou tontura. Fale com seu médico antes de começar se fez cirurgia recente, está grávida ou tem problema no coração.</p><button class="btn vazado cheio" data-a="pular" id="fimini">Pular e ver meus treinos</button></div></div>`; };
 
